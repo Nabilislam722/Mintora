@@ -28,7 +28,11 @@ const PAGES = {
     title: "FAQ",
     description: "Answers to common questions about Mintora: getting started, buying and listing NFTs, fees, royalties and wallets.",
   },
-  "/rewards": { title: "Rewards", noindex: true },
+  "/rewards": {
+    title: "Mintora Airdrop Registration",
+    description: "Register your EVM wallet for the Mintora airdrop. Free: no transaction, no gas, one sign-up per wallet.",
+    noindex: true,
+  },
   "/create": { title: "Create", noindex: true },
   "/settings": { title: "Settings", noindex: true },
   "/profile": { title: "Your Profile", noindex: true },

@@ -4,8 +4,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The whole site renders at 85%. Under zoom, 100vh is only 85% of the screen, so a page that must fill
+   the screen uses calc(100vh / var(--site-zoom)) (see the airdrop page) */
 html {
-  zoom: 0.85; 
+  --site-zoom: 0.85;
+  zoom: var(--site-zoom);
 }
 
 ::-webkit-scrollbar {
@@ -217,6 +220,129 @@ html {
     .enter,
     .enter-each > :not(.enter-each) {
       animation: none;
+    }
+  }
+}
+
+/* Chrome text whose gradient keeps flowing (the airdrop title); still for reduced motion */
+@keyframes liquid-text {
+  to { background-position: -200% 50%; }
+}
+
+/* The airdrop page's backdrop: a breathing spotlight (keeps its centring translate), drifting rings
+   with a light orbiting each one, a light running along the hairline, and a breathing bottom glow */
+@keyframes ambient-breathe {
+  0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+@keyframes ambient-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ambient-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--float-x, 14px), var(--float-y, -18px)); }
+}
+/* The airdrop logo's beam: the stem and hairline draw in, then every 7s a light rises up the stem,
+   flashes at the joint and runs out along the hairline both ways */
+@keyframes beam-draw-x {
+  from { transform: scaleX(0); opacity: 0; }
+}
+@keyframes beam-draw-y {
+  from { transform: scaleY(0); }
+}
+@keyframes beam-up {
+  0% { transform: translateY(100%); opacity: 0; }
+  3% { opacity: 1; }
+  16% { transform: translateY(-100%); opacity: 1; }
+  17%, 100% { transform: translateY(-100%); opacity: 0; }
+}
+@keyframes beam-dot {
+  0%, 14% { opacity: 0; transform: scale(0.4); }
+  18% { opacity: 1; transform: scale(1.3); }
+  34%, 100% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes beam-out {
+  0%, 15% { transform: translateX(-16%); opacity: 0; }
+  17% { opacity: 1; }
+  64% { transform: translateX(100%); opacity: 1; }
+  65%, 100% { transform: translateX(100%); opacity: 0; }
+}
+@keyframes ambient-glow {
+  0%, 100% { opacity: 0.3; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: 0.45; transform: translateX(-47%) scaleX(1.08); }
+}
+
+@layer components {
+  .text-liquid {
+    background-image: linear-gradient(
+      100deg,
+      #ffffff 0%, #c7d2fe 12%, #ffffff 24%, #93c5fd 38%, #e0e7ff 50%,
+      #a78bfa 62%, #ffffff 74%, #7dd3fc 88%, #ffffff 100%
+    );
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: liquid-text 7s linear infinite;
+  }
+
+  .ambient-breathe {
+    transform: translate(-50%, -50%);
+    animation: ambient-breathe 10s ease-in-out infinite;
+  }
+
+  /* A ring drifts (--float-x/y over --float-time) while its arc and dot orbit it (--spin-time) */
+  .ambient-float {
+    animation: ambient-float var(--float-time, 22s) ease-in-out infinite;
+  }
+  .ambient-spin {
+    animation: ambient-spin var(--spin-time, 40s) linear infinite;
+  }
+  /* A 1px arc in --ring that fades in around the circle, ending bright at the top */
+  .ambient-arc {
+    padding: 1px;
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 200deg, var(--ring) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .beam-draw-x {
+    transform-origin: center;
+    animation: beam-draw-x 1.3s var(--ease-enter) 0.9s backwards;
+  }
+  .beam-draw-y {
+    transform-origin: bottom;
+    animation: beam-draw-y 0.6s var(--ease-enter) 0.4s backwards;
+  }
+  .beam-up {
+    animation: beam-up 7s ease-in 1.8s infinite backwards;
+  }
+  .beam-dot {
+    animation: beam-dot 7s ease-out 1.8s infinite backwards;
+  }
+  .beam-out {
+    animation: beam-out 7s cubic-bezier(0.2, 0.6, 0.3, 1) 1.8s infinite backwards;
+  }
+  .ambient-glow {
+    transform: translateX(-50%);
+    animation: ambient-glow 14s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-liquid,
+    .ambient-breathe,
+    .ambient-float,
+    .ambient-spin,
+    .ambient-glow,
+    .beam-draw-x,
+    .beam-draw-y {
+      animation: none;
+    }
+    .beam-up,
+    .beam-dot,
+    .beam-out {
+      display: none;
     }
   }
 }
