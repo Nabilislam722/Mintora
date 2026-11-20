@@ -68,7 +68,7 @@ export default function AmbientBackground() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden bg-[#0b0d14]">
-      <div className="ambient-breathe absolute left-1/2 top-[37%] w-[75vw] max-w-[1150px] aspect-[1.7] rounded-full bg-[radial-gradient(closest-side,rgba(128,134,170,0.38),rgba(36,42,70,0.28)_50%,transparent)]" />
+      <div className="ambient-spotlight absolute left-1/2 top-[37%] w-[75vw] max-w-[1150px] aspect-[1.7] rounded-full bg-[radial-gradient(closest-side,rgba(128,134,170,0.38),rgba(36,42,70,0.28)_50%,transparent)]" />
 
       <Ring className="-left-[200px] -top-[320px] w-[660px] h-[660px]" color={GREEN} spin="44s" float="26s" floatX="18px" floatY="14px" />
       <Ring className="-right-[170px] top-[16%] w-[400px] h-[400px]" color={VIOLET} spin="56s" reverse float="30s" floatX="-16px" floatY="20px" />

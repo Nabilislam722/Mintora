@@ -231,7 +231,7 @@ html {
 
 /* The airdrop page's backdrop: a breathing spotlight (keeps its centring translate), drifting rings
    with a light orbiting each one, a light running along the hairline, and a breathing bottom glow */
-@keyframes ambient-breathe {
+@keyframes ambient-spotlight {
   0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
   50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
 }
@@ -287,9 +287,9 @@ html {
     animation: liquid-text 7s linear infinite;
   }
 
-  .ambient-breathe {
+  .ambient-spotlight {
     transform: translate(-50%, -50%);
-    animation: ambient-breathe 10s ease-in-out infinite;
+    animation: ambient-spotlight 10s ease-in-out infinite;
   }
 
   /* A ring drifts (--float-x/y over --float-time) while its arc and dot orbit it (--spin-time) */
@@ -331,7 +331,7 @@ html {
 
   @media (prefers-reduced-motion: reduce) {
     .text-liquid,
-    .ambient-breathe,
+    .ambient-spotlight,
     .ambient-float,
     .ambient-spin,
     .ambient-glow,
