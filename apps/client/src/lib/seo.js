@@ -13,7 +13,7 @@ const PAGES = {
   },
   "/activity": {
     title: "Live NFT and veHEMI Activity",
-    description: "Recent NFT sales, listings and transfers, and veHEMI sales, across Mintora on Hemi Network.",
+    description: "Recent NFT sales, listings and transfers, and veHEMI sales, listings and offers, across Mintora on Hemi Network.",
   },
   "/vehemi": {
     title: "veHEMI Marketplace: Buy Locked HEMI",
@@ -28,7 +28,11 @@ const PAGES = {
     title: "FAQ",
     description: "Answers to common questions about Mintora: getting started, buying and listing NFTs, fees, royalties and wallets.",
   },
-  "/rewards": { title: "Rewards", noindex: true },
+  "/rewards": {
+    title: "Mintora Airdrop Registration",
+    description: "Register your EVM wallet for the Mintora airdrop. Free: no transaction, no gas, one sign-up per wallet.",
+    noindex: true,
+  },
   "/create": { title: "Create", noindex: true },
   "/settings": { title: "Settings", noindex: true },
   "/profile": { title: "Your Profile", noindex: true },
