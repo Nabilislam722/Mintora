@@ -168,7 +168,7 @@ export default function Home() {
               Leverage our open marketplace and audience to bring your collection to the next level of growth.
             </p>
             <button className="mt-2 w-fit bg-white text-slate-800 text-sm font-medium px-5 py-2 rounded-lg hover:bg-blue-50 transition">
-              <a href="https://docs.mintora.app/list-collection">Contract us</a>
+              <a href="https://docs.mintora.app/list-collection">Contact us</a>
             </button>
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function Home() {
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
            <a href="https://docs.mintora.app" target="_blank" rel="noopener noreferrer"  className="hover:text-foreground transition">Docs</a>
           <a href="/faq" className="hover:text-foreground transition">FAQ</a>
-          <a href="#" target="_blank" className="hover:text-foreground transition">Terms of Use</a>
+          <a href="https://docs.mintora.app/terms" target="_blank" className="hover:text-foreground transition">Terms of Use</a>
           <a href="https://www.team.mintora.app" target="_blank" rel="noopener noreferrer"  className="hover:text-foreground transition">Team</a>
           <a href="https://www.careers.mintora.app" target="_blank" className="hover:text-foreground transition">Careers</a>
         </div>
